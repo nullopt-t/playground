@@ -21,20 +21,20 @@ import (
 //     handlers or DB calls in one lock.
 
 type Counter struct {
-	mu sync.Mutex // guards n
-	n  int
+	mu    sync.RWMutex
+	count int
 }
 
 func (c *Counter) Inc() {
-	c.mu.Lock()          // exclusive access: no other goroutine can be in Inc/Value
-	defer c.mu.Unlock()  // always unlock, even if code panics later
-	c.n++                // safe: only one goroutine touches n here
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	c.count++
 }
 
 func (c *Counter) Value() int {
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	return c.n           // read is synchronized too; without lock, reader sees torn write
+	return c.count
 }
 
 func TestMutexCounter(t *testing.T) {
