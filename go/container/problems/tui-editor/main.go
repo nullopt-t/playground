@@ -70,17 +70,17 @@ func main() {
 				pos := len(*buf) - 1
 				cmd := deleteCmd{buf, pos, (*buf)[pos]}
 				cmd.Execute()
-				hist.Push(cmd)
+				hist.Record(cmd)
 			}
 		case '\r':
 			cmd := insertCmd{buf, len(*buf), '\n'}
 			cmd.Execute()
-			hist.Push(cmd)
+			hist.Record(cmd)
 		default:
 			if r >= 32 {
 				cmd := insertCmd{buf, len(*buf), r}
 				cmd.Execute()
-				hist.Push(cmd)
+				hist.Record(cmd)
 			}
 		}
 	}

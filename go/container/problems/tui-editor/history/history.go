@@ -4,6 +4,8 @@ import (
 	"container/list"
 )
 
+// stack built on top of container list
+// list could be used directly but that for the sake of simplicity and readness of code
 type Stack struct {
 	list *list.List
 }
@@ -61,10 +63,10 @@ func NewHistory() *History {
 	}
 }
 
-// Push adds a new command to the front of the history.
+// Record adds a new command to the front of the history.
 // This makes the most recent action easily accessible for undo.
 // After pushing, the undone stack is cleared since new actions invalidate redos.
-func (h *History) Push(cmd Command) {
+func (h *History) Record(cmd Command) {
 	h.commands.Push(cmd)
 	h.undone.Clear()
 }

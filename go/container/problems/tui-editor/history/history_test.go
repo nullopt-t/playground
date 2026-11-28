@@ -20,8 +20,8 @@ func TestHistoryPushUndoRedo(t *testing.T) {
 	h := NewHistory()
 	a, b := &counter{}, &counter{}
 
-	h.Push(a)
-	h.Push(b)
+	h.Record(a)
+	h.Record(b)
 	if h.UndoCount() != 2 || h.RedoCount() != 0 {
 		t.Fatalf("after push: undo=%d redo=%d", h.UndoCount(), h.RedoCount())
 	}
@@ -43,7 +43,7 @@ func TestHistoryPushUndoRedo(t *testing.T) {
 	}
 
 	h.Undo()
-	h.Push(a) // new action must drop the redo stack
+	h.Record(a) // new action must drop the redo stack
 	if h.RedoCount() != 0 {
 		t.Fatalf("push after undo should clear redo, got %d", h.RedoCount())
 	}
