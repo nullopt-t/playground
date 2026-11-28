@@ -13,6 +13,7 @@ go test -race -count=1 ./...
 | 1 | `1_list_test.go` | `container/list` | Double-ended linked list, FIFO/LIFO when order matters |
 | 2 | `2_heap_test.go` | `container/heap` | Min/max heap, priority queue operations |
 | 3 | `3_ring_test.go` | `container/ring` | Fixed-size circular buffer, round-robin, rotating states |
+| 4 | `4_lru_test.go` | `container/list` + `map` | LRU cache: bounded memory, evict least recently used |
 ## Rules of thumb
 1. `container/list` is not thread-safe — add your own `sync.Mutex` if sharing across goroutines.
 2. `container/heap` implements `sort.Interface`; use `heap.Init`, `heap.Push`, `heap.Pop` for priority queue semantics.
@@ -25,5 +26,6 @@ go test -race -count=1 ./...
 - `1_list_test.go` — `container/list`: doubly linked list with PushFront/PushBack, Len, Reverse, MoveToFront
 - `2_heap_test.go` — `container/heap`: min-heap implementing `sort.Interface` with Push/Pop operations
 - `3_ring_test.go` — `container/ring`: fixed-size circular list/ring buffer for queue/buffer implementations
+- `4_lru_test.go` — `container/list` + `map`: LRU cache with `MoveToFront` on access and `Back()` eviction
 > Note: `main.go` is not present in this directory; each file is self-contained as a test package.
 > `go.mod` — module `container`, Go 1.27.3
